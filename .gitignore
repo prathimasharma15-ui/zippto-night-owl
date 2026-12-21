@@ -1,0 +1,7 @@
+data/*.csv
+data/cost_sheet.json
+__pycache__/
+!data/unit_economics.csv
+!data/experiment.csv
+!data/novelty.csv
+!data/forecast.csv
