@@ -7,7 +7,7 @@ print("M2 hour band x city, CM/order (night includes store cost by city)")
 h=q("""WITH s AS (SELECT city,sum(cost) c FROM store_night GROUP BY 1),
 n AS (SELECT city,count(*) nn FROM o WHERE post AND night GROUP BY 1)
 SELECT CASE WHEN hr<2 THEN '00-02' WHEN hr<4 THEN '02-04' WHEN hr<8 THEN '04-08' WHEN hr<12 THEN '08-12' WHEN hr<17 THEN '12-17' WHEN hr<22 THEN '17-22' ELSE '22-24' END band,
-city, count(*) orders, avg(gmv) aov, avg(net_rev) net_rev, avg(rider) rider, avg(pack) pack,
+city, count(*) orders, avg(gmv) gmv, avg(discount) disc, avg(delivery_fee) fee, avg(net_rev) net_rev, avg(rider) rider, avg(pack) pack,
 avg(CASE WHEN night THEN c/nn ELSE 0 END) store, avg(net_rev-rider-pack-CASE WHEN night THEN c/nn ELSE 0 END) cm
 FROM o JOIN s USING(city) JOIN n USING(city) WHERE post GROUP BY ALL ORDER BY 1,2""")
 print(h.round(1).to_string(index=False)); h.to_csv('data/unit_economics.csv',index=False)
